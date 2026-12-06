@@ -1,0 +1,7 @@
+subject,avg_performance,std_performance,avg_engagement,avg_time_spent,sessions
+SQL,72.2,13.1,61.7,58.2,270
+Python,71.2,14.0,59.6,55.8,252
+Data Science,66.1,12.1,60.2,56.3,229
+Machine Learning,64.7,12.3,59.4,57.4,223
+NLP,62.4,13.3,60.3,58.7,269
+Deep Learning,60.1,13.3,59.4,55.6,257
