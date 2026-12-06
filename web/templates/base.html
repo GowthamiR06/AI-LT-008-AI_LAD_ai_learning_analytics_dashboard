@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AI Learning Analytics Dashboard{% endblock %}</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2937;--mut:#6b7280;--g:#10b981;--b:#3b82f6;--r:#ef4444;--y:#f59e0b}
+@media (prefers-color-scheme:dark){:root{--bg:#111827;--card:#1f2937;--ink:#f3f4f6;--mut:#9ca3af}}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(90deg,#10b981,#3b82f6);color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:20px}header a{color:#fff}main{max-width:1200px;margin:auto;padding:20px}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.kpi b{display:block;font-size:30px}.kpi span{color:var(--mut)}
+img.chart{width:100%;border-radius:8px;background:#fff}
+select,button,.btn{padding:7px 12px;border-radius:6px;border:1px solid #ccc;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;font-size:14px}
+button.p{background:var(--g);color:#fff;border-color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid #8884;text-align:left}
+.tag{padding:2px 8px;border-radius:10px;color:#fff;font-size:12px}.Excelling{background:var(--g)}.On.Track,.OnTrack{background:var(--b)}.At.Risk,.AtRisk{background:var(--r)}
+ul.ins{padding-left:18px;line-height:1.7;margin:0}.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+</style></head><body>
+<header><h1>📊 AI Learning Analytics Dashboard <small style="font-weight:400">· AI-LT-008</small></h1>
+<nav><a href="/">Overview</a> &nbsp;|&nbsp; <a href="/export/report.html">Export HTML report</a> &nbsp;|&nbsp;
+<a href="/export/students.csv">Students CSV</a></nav></header>
+<main>{% block content %}{% endblock %}</main></body></html>

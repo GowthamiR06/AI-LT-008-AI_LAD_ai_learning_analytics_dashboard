@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Student {{sid}}{% endblock %}
+{% block content %}
+<div class="bar"><a class="btn" href="/">← Back</a>
+<form onsubmit="event.preventDefault();location='/student/'+this.s.value">
+<select name="s" onchange="location='/student/'+this.value">{% for x in students %}<option {{'selected' if x==sid}}>{{x}}</option>{% endfor %}</select></form></div>
+<div class="card"><h2>👤 Student {{sid}} <span class="tag {{s.status|replace(' ','')}}">{{s.status}}</span></h2>
+<div class="grid kpis">
+<div class="kpi"><b>{{s.avg_performance}}%</b><span>Avg performance</span></div>
+<div class="kpi"><b>{{s.avg_engagement}}%</b><span>Avg engagement</span></div>
+<div class="kpi"><b>#{{s.rank}} / {{s.total_students}}</b><span>Rank</span></div>
+<div class="kpi"><b>{{s.total_time}} min</b><span>Total study time</span></div>
+<div class="kpi"><b>{{'%+.2f'|format(s.trend_per_day)}}</b><span>Points / day trend</span></div>
+</div>
+<p>✅ Best subject: <b>{{s.best_subject}}</b> &nbsp; ⚠️ Weakest: <b>{{s.weakest_subject}}</b> &nbsp;
+📆 Active {{s.days_active}} days &nbsp; 🔮 7-day outlook: <b>{{fc.outlook}}</b> (predicted {{fc.predicted}}%)</p></div>
+<div class="card" style="margin-top:14px"><img class="chart" src="/chart/student.png?student={{sid}}"></div>
+{% endblock %}

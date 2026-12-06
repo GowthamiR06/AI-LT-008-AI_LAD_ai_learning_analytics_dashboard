@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bar">
+  <form method="get" id="f">Subject:
+    <select name="subject" onchange="this.form.submit()">{% for s in subjects %}<option {{'selected' if s==subject}}>{{s}}</option>{% endfor %}</select>
+  </form>
+  <form onsubmit="go(event)">Student:
+    <select id="sid">{% for s in students %}<option>{{s}}</option>{% endfor %}</select>
+    <button class="p">View student</button></form>
+  <button onclick="addDay()">➕ Simulate new day</button>
+  <label><input type="checkbox" id="auto"> Live updates (every 10s)</label>
+  <span id="status" style="color:var(--mut)">data version {{version}}</span>
+</div>
+
+<div class="grid kpis" id="kpis">
+  <div class="card kpi"><b id="k-students">{{kpis.students}}</b><span>Students</span></div>
+  <div class="card kpi"><b id="k-perf">{{kpis.avg_performance}}%</b><span>Avg Performance</span></div>
+  <div class="card kpi"><b id="k-eng">{{kpis.avg_engagement}}%</b><span>Avg Engagement</span></div>
+  <div class="card kpi"><b id="k-time">{{kpis.avg_time_spent}} min</b><span>Avg Study Time / day</span></div>
+  <div class="card kpi"><b id="k-days">{{kpis.days}}</b><span>Days tracked</span></div>
+</div>
+
+<div class="grid two" style="margin-top:14px">
+  <div class="card"><h3>💡 Insights</h3><ul class="ins" id="insights">{% for i in insights %}<li>{{i}}</li>{% endfor %}</ul></div>
+  <div class="card"><h3>🎯 Recommendations</h3><ol class="ins">{% for r in recs %}<li>{{r}}</li>{% endfor %}</ol></div>
+</div>
+
+{% for name,title in [('overview','Dashboard overview'),('trend','Engagement & study-time trends'),('subjects','Subject analytics'),('engagement','Engagement analysis'),('forecast','7-day forecast'),('leaderboard','Leaderboard')] %}
+<div class="card" style="margin-top:14px"><h3>{{title}}</h3>
+<img class="chart live" data-src="/chart/{{name}}.png?subject={{subject}}" src="/chart/{{name}}.png?subject={{subject}}" alt="{{title}}"></div>
+{% endfor %}
+
+<div class="grid two" style="margin-top:14px">
+<div class="card"><h3>🏆 Top 10 students</h3><table><tr><th>ID</th><th>Perf</th><th>Eng</th><th>Trend/day</th><th>Status</th></tr>
+{% for r in table %}<tr><td><a href="/student/{{r.student_id}}">{{r.student_id}}</a></td><td>{{r.avg_performance}}</td><td>{{r.avg_engagement}}</td><td>{{r.trend_per_day}}</td><td><span class="tag {{r.status|replace(' ','')}}">{{r.status}}</span></td></tr>{% endfor %}</table></div>
+<div class="card"><h3>🚨 At-risk students ({{risk|length}})</h3><table><tr><th>ID</th><th>Perf</th><th>Eng</th><th>Weakest</th></tr>
+{% for r in risk %}<tr><td><a href="/student/{{r.student_id}}">{{r.student_id}}</a></td><td>{{r.avg_performance}}</td><td>{{r.avg_engagement}}</td><td>{{r.weakest_subject}}</td></tr>{% endfor %}</table></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(e){e.preventDefault();location='/student/'+$('sid').value}
+function refreshCharts(){document.querySelectorAll('img.live').forEach(i=>i.src=i.dataset.src+'&t='+Date.now())}
+async function pull(){
+  const d=await (await fetch('/api/summary')).json();
+  $('k-students').textContent=d.kpis.students;$('k-perf').textContent=d.kpis.avg_performance+'%';
+  $('k-eng').textContent=d.kpis.avg_engagement+'%';$('k-time').textContent=d.kpis.avg_time_spent+' min';
+  $('k-days').textContent=d.kpis.days;$('insights').innerHTML=d.insights.map(i=>'<li>'+i+'</li>').join('');
+  $('status').textContent='data version '+d.version+' · updated '+new Date().toLocaleTimeString();return d}
+async function addDay(){await fetch('/api/simulate-day',{method:'POST'});await pull();refreshCharts()}
+let timer=null;
+$('auto').onchange=e=>{clearInterval(timer);if(e.target.checked)timer=setInterval(addDay,10000)}
+</script>
+{% endblock %}
